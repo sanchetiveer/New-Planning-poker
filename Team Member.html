@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Planning Poker</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+    h1 { color: #333; }
+    .button {
+      margin: 10px;
+      padding: 15px 25px;
+      font-size: 18px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .button:hover { background-color: #45a049; }
+    #submitted { margin-top: 20px; font-weight: bold; color: #555; }
+    #results { margin-top: 30px; list-style: none; padding: 0; }
+  </style>
+</head>
+<body>
+  <h1>Planning Poker</h1>
+  <p>Team Members: Select your estimate</p>
+  <div id="choices"></div>
+  <p id="submitted"></p>
+
+  <button id="revealBtn" class="button">Reveal Estimates</button>
+  <ul id="results"></ul>
+
+  <script>
+    const fibonacci = [1,2,3,5,8];
+    const choicesDiv = document.getElementById('choices');
+    const results = [];
+
+    // Create buttons for estimates
+    fibonacci.forEach(num => {
+      const btn = document.createElement('button');
+      btn.textContent = num;
+      btn.className = "button";
+      btn.onclick = () => {
+        results.push(num);
+        document.getElementById('submitted').textContent = "Estimate submitted! (hidden until reveal)";
+      };
+      choicesDiv.appendChild(btn);
+    });
+
+    // Reveal all estimates
+    document.getElementById('revealBtn').onclick = () => {
+      const list = document.getElementById('results');
+      list.innerHTML = "";
+      results.forEach((val, idx) => {
+        const li = document.createElement('li');
+        li.textContent = `Member ${idx+1}: ${val} story points`;
+        list.appendChild(li);
+      });
+    };
+  </script>
+</body>
+</html>
